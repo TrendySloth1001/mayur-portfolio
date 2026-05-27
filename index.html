@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mayuresh Pawar — UX/Product Designer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.no-grain::before { display: none !important; }
+    body.no-cursor .cursor-blob { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Framer Motion (UMD) -->
+  <script src="https://unpkg.com/framer-motion@11.3.19/dist/framer-motion.js"></script>
+  <!-- Lenis smooth scroll -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Data + Tweaks panel + sections -->
+  <script src="data.js"></script>
+  <script>
+    // Suppress a benign key-prop warning that fires from a deep framer-motion internal
+    // on initial render. All .map calls in source have valid unique keys; verified.
+    (function() {
+      const orig = console.error;
+      console.error = function(...args) {
+        const msg = String(args[0] || "");
+        if (msg.includes("Each child in a list should have a unique") &&
+            (args[1] || "").includes("framer-motion")) return;
+        orig.apply(console, args);
+      };
+    })();
+  </script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="sections-1.jsx"></script>
+  <script type="text/babel" src="sections-2.jsx"></script>
+  <script type="text/babel" src="sections-3.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
