@@ -3,19 +3,30 @@ const { motion, useScroll: useScroll2, useTransform: useTransform2 } = window.Mo
 const { useRef: useRef2 } = React;
 
 function Work() {
-  const { projects } = window.PORTFOLIO_DATA;
-  // Featured Work only shows projects that have a case-study banner.
-  const featured = projects.filter((p) => p.img);
+  const { projects, featuredGroups } = window.PORTFOLIO_DATA;
+  const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
   return (
     <section id="work" className="sw">
       <div className="sw-head">
         <div className="eyebrow eyebrow-rust">Selected work</div>
         <h2 className="sw-title">Featured<br/><span className="outline-text">work.</span></h2>
-        <p className="sw-sub">Three case studies — scroll to see each one stack on top of the last.</p>
+        <p className="sw-sub">A product designer who builds products, runs meaningful research, and designs intelligent AI-driven experiences — in three chapters.</p>
       </div>
-      <div className="sw-stack">
-        {featured.map((p, i) => (<StackCard key={p.slug} project={p} i={i} total={featured.length} />))}
-      </div>
+      {featuredGroups.map((g) => {
+        const items = g.slugs.map((s) => bySlug[s]).filter(Boolean);
+        return (
+          <div key={g.id} className="sw-group">
+            <div className="sw-group-head">
+              <div className="sw-group-eyebrow"><span className="sw-group-n">{g.n}</span>{g.eyebrow}</div>
+              <h3 className="sw-group-title">{g.title}</h3>
+              <p className="sw-group-blurb">{g.blurb}</p>
+            </div>
+            <div className="sw-stack">
+              {items.map((p, i) => (<StackCard key={p.slug} project={p} i={i} total={items.length} />))}
+            </div>
+          </div>
+        );
+      })}
       <div className="sw-tail" />
     </section>
   );
@@ -47,7 +58,7 @@ function StackCard({ project, i, total }) {
           <p className="sw-card-desc">{project.body}</p>
           {project.href && project.href !== "#" ? (
             <a href={project.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} data-hover className="sw-card-cta">
-              View case study <span className="sw-cta-arrow">↗</span>
+              {project.cta || "View case study"} <span className="sw-cta-arrow">↗</span>
             </a>
           ) : (
             <a href="#contact" data-hover className="sw-card-cta">
